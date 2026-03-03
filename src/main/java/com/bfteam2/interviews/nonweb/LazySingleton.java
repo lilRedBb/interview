@@ -1,21 +1,17 @@
 package com.bfteam2.interviews.nonweb;
 
 public class LazySingleton {
-
-    private static volatile  LazySingleton instance;
+    private static volatile LazySingleton instance;
 
     private LazySingleton(){};
 
     public static LazySingleton getInstance(){
         if (instance==null){
             synchronized (LazySingleton.class){
-                if (instance==null){
-                    instance = new LazySingleton();
-                }
+                if (instance==null){}
+                instance  = new LazySingleton();
             }
         }
         return instance;
     }
-
-
 }
